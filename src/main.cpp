@@ -1,10 +1,10 @@
 #include <SFML/Graphics.hpp>
+#include "game.h"
 
 int main()
 {
-	sf::RenderWindow window( sf::VideoMode( { 200, 200 } ), "SFML works!" );
-	sf::CircleShape shape( 100.f );
-	shape.setFillColor( sf::Color::Green );
+	sf::RenderWindow window( sf::VideoMode( { 200, 200 } ), "SFML chess!" );
+	Game game;
 
 	while ( window.isOpen() )
 	{
@@ -12,10 +12,11 @@ int main()
 		{
 			if ( event->is<sf::Event::Closed>() )
 				window.close();
+			game.update(event);
 		}
 
 		window.clear();
-		window.draw( shape );
+		game.draw(window);
 		window.display();
 	}
 }
