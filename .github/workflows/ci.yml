@@ -39,3 +39,11 @@ jobs:
 
     - name: Build
       run: cmake --build build --config Release
+
+    - name: Test
+      run: |
+        if [ "$RUNNER_OS" = "Windows" ]; then
+          ./build/bin/Release/tests.exe
+        else
+          ./build/bin/tests
+        fi
