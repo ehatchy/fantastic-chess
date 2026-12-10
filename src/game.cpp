@@ -20,6 +20,12 @@ void Game::draw( sf::RenderWindow& window )
 
 void Game::update( const std::optional<sf::Event>& event )
 {
-	if ( const auto* keyPressed = event->getIf<sf::Event::KeyPressed>() )
-		std::cout << keyPressed << "\n";
+	if ( const auto* mouseBtn = event->getIf<sf::Event::MouseButtonPressed>() )
+	{
+		if ( mouseBtn->button == sf::Mouse::Button::Left )
+		{
+			Point clickedBoardLoc = board.convertPixelToBoardLoc( Point( mouseBtn->position.x, mouseBtn->position.y ) );
+			std::cout << clickedBoardLoc.getX() << "," << clickedBoardLoc.getY() << "\n";
+		}
+	}
 }

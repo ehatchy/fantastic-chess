@@ -30,4 +30,6 @@ public:
 	}
 
 	void draw( sf::RenderWindow& window ) const;
+
+	Point convertPixelToBoardLoc( const Point& pixel );
 };

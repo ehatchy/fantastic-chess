@@ -37,3 +37,19 @@ void Gameboard::drawSquare( sf::RenderWindow& window, const Point& boardLoc, con
 	square.setPosition( newPos );
 	window.draw( square );
 }
+
+Point Gameboard::convertPixelToBoardLoc( const Point& pixel )
+{
+	Point boardLoc( -1, -1 );
+
+	if ( pixel.getX() >= topLeftOffset.getX() &&
+		pixel.getY() >= topLeftOffset.getY() &&
+		pixel.getX() < topLeftOffset.getX() + ( MAX_X * squareWidth ) &&
+		pixel.getY() < topLeftOffset.getY() + ( MAX_Y * squareHeight ) )
+	{
+		boardLoc.setX( ( pixel.getX() - topLeftOffset.getX() ) / squareWidth );
+		boardLoc.setY( ( pixel.getY() - topLeftOffset.getY() ) / squareHeight );
+	}
+
+	return boardLoc;
+}
