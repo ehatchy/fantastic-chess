@@ -1,0 +1,3 @@
+[submodule "assets/images"]
+	path = assets/images
+	url = git@github.com:ehatchy/fantastic-chess-images.git
