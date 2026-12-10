@@ -3,7 +3,7 @@
 
 int main()
 {
-	sf::RenderWindow window( sf::VideoMode( { 200, 200 } ), "SFML chess!" );
+	sf::RenderWindow window( sf::VideoMode( { 750, 750 } ), "SFML chess!" );
 	Game game;
 
 	while ( window.isOpen() )
@@ -12,11 +12,11 @@ int main()
 		{
 			if ( event->is<sf::Event::Closed>() )
 				window.close();
-			game.update(event);
+			game.update( event );
 		}
 
 		window.clear();
-		game.draw(window);
+		game.draw( window );
 		window.display();
 	}
 }
