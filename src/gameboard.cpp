@@ -13,9 +13,9 @@ void Gameboard::drawBoard( sf::RenderWindow& window ) const
 		for ( int x = 0; x < MAX_X; x++ )
 		{
 			if ( light )
-				drawSquare( window, Point( y, x ), Constants::colorLight );
+				drawSquare( window, Point( x, y ), Constants::colorLight );
 			else
-				drawSquare( window, Point( y, x ), Constants::colorDark );
+				drawSquare( window, Point( x, y ), Constants::colorDark );
 
 			light = !light;
 		}

@@ -13,6 +13,7 @@ public:
 	Game();
 	~Game();
 
+	void run();
 	void update( const std::optional<sf::Event>& event );
 	void draw( sf::RenderWindow& window );
 };

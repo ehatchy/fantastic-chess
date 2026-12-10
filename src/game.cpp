@@ -13,6 +13,25 @@ Game::~Game()
 {
 }
 
+void Game::run()
+{
+	sf::RenderWindow window( sf::VideoMode( { 750, 750 } ), "SFML chess!" );
+
+	while ( window.isOpen() )
+	{
+		while ( const std::optional event = window.pollEvent() )
+		{
+			if ( event->is<sf::Event::Closed>() )
+				window.close();		
+			update( event );
+		}
+
+		window.clear();
+		draw( window );
+		window.display();
+	}
+}
+
 void Game::draw( sf::RenderWindow& window )
 {
 	board.draw( window );
